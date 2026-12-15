@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --alpine-blue: #0b63b8;
+    --alpine-deep: #064488;
+    --alpine-sky: #338ce0;
+    --alpine-ice: #e8f3ff;
+    --ink-900: #0c1726;
+    --ink-700: #334155;
+    --ink-500: #64748b;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--ink-900);
+    background-color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Native <dialog> modal scroll containment & backdrop styling (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(6, 20, 40, 0.58);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Reset and animate native modal dialogs cleanly */
+dialog.alpine-modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(94vw, 960px);
+  max-height: min(90dvh, 880px);
+  width: 100%;
+  color: var(--ink-900);
+  overflow: visible;
+}
+
+dialog.alpine-modal[open] {
+  animation: modal-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile navigation drawer built on native <dialog> */
+dialog.nav-drawer {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+dialog.nav-drawer::backdrop {
+  background: rgba(6, 20, 40, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+dialog.nav-drawer[open] .nav-drawer-panel {
+  animation: drawer-slide 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes drawer-slide {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Form validation after interaction (:user-invalid / :user-valid + fallback) */
+.field-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.65rem 0.875rem;
+  font-size: 0.9375rem;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #0b63b8;
+  box-shadow: 0 0 0 3px rgba(11, 99, 184, 0.14);
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #d93025;
+  background-color: #fef2f2;
+}
+
+.field-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #16a34a;
+}
+
+.field-error {
+  display: none;
+  margin-top: 0.3rem;
+  font-size: 0.8125rem;
+  color: #d93025;
+  font-weight: 500;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Hero mist & alpine sky helper */
+.hero-sky-bg {
+  background: linear-gradient(165deg, #064a94 0%, #0b63b8 38%, #2e87db 72%, #d8ecff 94%, #ffffff 100%);
+}
+
+.hero-pill-shadow {
+  box-shadow: 0 14px 32px rgba(5, 39, 82, 0.24), 0 2px 6px rgba(5, 39, 82, 0.12);
+}
+
+.alpine-card-shadow {
+  box-shadow: 0 20px 50px rgba(9, 34, 68, 0.14);
+}
