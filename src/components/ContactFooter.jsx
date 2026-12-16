@@ -128,7 +128,7 @@ export default function ContactFooter() {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           aria-describedby="ct-name-hint"
-                          placeholder="Vikram Chauhan"
+                          placeholder="Abdullah khan"
                           className="field-input"
                         />
                         <div className="field-error">Please enter your name.</div>
@@ -150,7 +150,7 @@ export default function ContactFooter() {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           aria-describedby="ct-phone-hint"
-                          placeholder="9816044210"
+                          placeholder="9368358932"
                           className="field-input"
                         />
                         <div className="field-error">Enter a valid 10-digit mobile number.</div>
