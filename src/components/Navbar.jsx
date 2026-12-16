@@ -207,7 +207,7 @@ export default function Navbar({
                 Shimla &amp; Rishikesh Desk
               </p>
               <p className="mt-1 text-sm font-semibold text-slate-800">
-                +91 98160 44210
+                +91 9368358932
               </p>
               <button
                 type="button"

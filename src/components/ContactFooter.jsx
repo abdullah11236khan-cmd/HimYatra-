@@ -59,7 +59,7 @@ export default function ContactFooter() {
                   <div>
                     <h3 className="text-sm font-bold text-white">Uttarakhand Base Desk</h3>
                     <p className="mt-1 text-xs text-slate-400">
-                      Tapovan, Laxman Jhula Road, Rishikesh, UK 249192
+                      Nainital, Haldwani , Rishikesh, UK 263139
                     </p>
                   </div>
                 </div>
@@ -67,18 +67,18 @@ export default function ContactFooter() {
 
               <div className="flex flex-wrap gap-6 pt-1 text-sm">
                 <a
-                  href="tel:+919816044210"
+                  href="tel:+919368358932"
                   className="inline-flex items-center gap-2 font-semibold text-white hover:text-sky-300"
                 >
                   <Phone className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                  +91 98160 44210
+                  +91 9368358932
                 </a>
                 <a
-                  href="mailto:hello@himyatra.in"
+                  href="Abdullahtrip@Himyatra"
                   className="inline-flex items-center gap-2 font-semibold text-white hover:text-sky-300"
                 >
                   <Mail className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                  hello@himyatra.in
+                  href="Abdullahtrip@Himyatra
                 </a>
               </div>
             </div>
