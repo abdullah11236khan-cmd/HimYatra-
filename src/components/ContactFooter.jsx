@@ -74,11 +74,11 @@ export default function ContactFooter() {
                   +91 9368358932
                 </a>
                 <a
-                  href="Abdullahtrip@Himyatra"
+                  href="mailto:Abdullahtrip@HimYatra.com"
                   className="inline-flex items-center gap-2 font-semibold text-white hover:text-sky-300"
                 >
                   <Mail className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                  href="Abdullahtrip@Himyatra
+                  Abdullahtrip@HimYatra
                 </a>
               </div>
             </div>
